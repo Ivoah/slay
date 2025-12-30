@@ -8,13 +8,16 @@ def main(args: String*): Unit = {
     contents = new swing.Component {
 
       private val root = HBox(
-        Rect(Size(32, 32), Color.RED),
+        Rect((32, 32), Color.RED),
         VBox(
-          Rect(Size(64, 64), Color.RED),
-          Rect(Size(64, 64), Color.GREEN),
-          Rect(Size(64, 64), Color.BLUE)
+          Rect((64, 64), Color.RED),
+          HBox(
+            Rect((32, 32), Color.BLACK),
+            Rect((64, 64), Color.GREEN)
+          ),
+          Rect((64, 64), Color.BLUE)
         ),
-        Rect(Size(32, 32), Color.BLUE)
+        Rect((32, 32), Color.BLUE)
       )
 
       private val BACKGROUND = java.awt.Color(252, 245, 229)
@@ -24,11 +27,13 @@ def main(args: String*): Unit = {
         g.setBackground(BACKGROUND)
         g.clearRect(0, 0, g.getClipBounds().width, g.getClipBounds().height)
 
-        root.draw(Position(0, 0))
+        root.draw(0, 0)
       }
 
       mouse.clicks.reactions += {
-        case MousePressed(source, point, modifiers, clicks, triggersPopup) => println(s"Clicked: $point")
+        case MousePressed(source, point, modifiers, clicks, triggersPopup) =>
+          println(s"Clicked: $point")
+          // println(root.elementUnder(point.x, point.y))
       }
       listenTo(mouse.clicks)
 
